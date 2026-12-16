@@ -9,3 +9,23 @@ logo = "assets/logo.svg"
 shloka = "पथि प्रग्रहिणं कंसमाभाष्याहाशरीरवाक् ।\nअस्यास्त्वामष्टमो गर्भो हन्ता यां वहसेऽबुध ॥"
 shloka_meaning = "On the road, a bodiless voice spoke to Kamsa, who held the reins."
 shloka_source = "Bhāgavata Purāṇa 10.1.34"
+
+# the home page (scripts/build-site.py): the pitch and three ideas
+lead = "Notifications as glass, with a history that waits."
+more = "akashvani is the notification server for Vyom desktops: apps send their notifications as usual, and it draws them as glass cards in your theme, with their actions as buttons, a history with times, and do not disturb for as long as you want."
+still = "assets/tour/still.webp"   # the panel alone, on M82 (until its tour is made)
+
+[[ideas]]
+title = "Actions on the card"
+text = "An app's actions are buttons on its card, and hovering holds it."
+icon = "bolt"
+
+[[ideas]]
+title = "A history with times"
+text = "Every app's notifications stacked with when they came, and a full preview of each."
+icon = "live"
+
+[[ideas]]
+title = "Quiet when you need it"
+text = "Do not disturb for an hour, till tomorrow morning or till you turn it off."
+icon = "shield"
