@@ -29,3 +29,38 @@ icon = "live"
 title = "Quiet when you need it"
 text = "Do not disturb for an hour, till tomorrow morning or till you turn it off."
 icon = "shield"
+
+# the tour on the home page (made by ~/dotfiles/tour: make.sh akashvani /home/yash/.cache/vayu-tours/wt-pub/akashvani); times in seconds
+[tour]
+len = 30
+label = "A 30 second tour of akashvani: notifications drop in, every app's history, open a stack, do not disturb, for a while"
+
+[[tour.chapters]]
+t = 0
+name = "akashvani"
+keys = []
+
+[[tour.chapters]]
+t = 3.6
+name = "Notifications drop in"
+keys = []
+
+[[tour.chapters]]
+t = 7.6
+name = "Every app's history"
+keys = ["Super", "Shift", "N"]
+
+[[tour.chapters]]
+t = 13.4
+name = "Open a stack"
+keys = ["l", "j"]
+
+[[tour.chapters]]
+t = 19.0
+name = "Do not disturb, for a while"
+keys = ["Ctrl", "N"]
+
+[[tour.chapters]]
+t = 25.6
+name = "Install"
+keys = []
