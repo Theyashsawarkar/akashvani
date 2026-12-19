@@ -2,6 +2,10 @@
 
 Newest first. Releases are tags (`vX.Y.Z`).
 
+## v0.9.2 -- 2026-12-19
+
+- **No more thin line under the bar.** A popup closed before or during its slide-in (a notification replaced or withdrawn at once, a quick mode switch) never told the stack it had gone, so an empty card stayed in the popups' window and the window stayed up: a 1 px line (red for an urgent one) under the clock. Such a card now goes at once, and one whose slide-out stalls (its window hidden while it ran) goes when its time is up.
+
 ## v0.9.1 -- 2026-11-28
 
 - The volume and brightness sliders take the bar's colours for their icons (lavender for volume, sky for brightness; were blue and yellow), so a slider and the bar's icon it came from match. Muted stays grey.

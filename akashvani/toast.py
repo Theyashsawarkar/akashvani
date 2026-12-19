@@ -472,8 +472,24 @@ class Lane:
                 self._maybe_hide()
         rev.connect("notify::child-revealed", gone)
         rev.set_reveal_child(False)
-        if rev.get_transition_type() == Gtk.RevealerTransitionType.NONE or not rev.get_mapped():
+        # Only a fully shown card animates away and says so (child-revealed
+        # goes false at the end). One closed before its slide-in started, or
+        # during it, never flips that flag: waiting for it left an empty
+        # revealer in the box, so the window stayed up as a thin line under
+        # the bar. Those go at once.
+        if rev.get_transition_type() == Gtk.RevealerTransitionType.NONE or not rev.get_mapped() \
+                or not rev.get_child_revealed():
             gone(rev, None)
+        else:
+            # An animation can also stall half way (the window hidden while it
+            # ran: a panel opened), frozen a few pixels tall: the card's top
+            # edge left as a line. Once its time is up it goes regardless.
+            def late():
+                if rev.get_parent() is self.box:
+                    self.box.remove(rev)
+                    self._maybe_hide()
+                return False
+            GLib.timeout_add(rev.get_transition_duration() + 150, late)
         self.focus = min(self.focus, max(0, len(self.slots) - 1))
         if not keep_waiting:
             self._promote()
